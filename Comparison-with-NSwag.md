@@ -135,6 +135,10 @@ export enum CatHuntingSkill {
 
 ```
 
+## HTTP Headers
+
+Swagger/Open API specifications define the manipulations of HTTP headers. NSwag and many other tools support such definitions, and headers may appear in the parameters of generated client function prototypes. However OpenApiClientGen does not support respective definitions, by design. HTTP headers are generally for security, and it may be better to handle HTTP headers through HTTP interception, and most programming frameworks/libraries support HTTP interception.
+
 ## Misc.
 
 For generating custom complex data types in TypeScript, NSwag offers an option of generating classes, while OpenApiClientGen generate only interfaces.
