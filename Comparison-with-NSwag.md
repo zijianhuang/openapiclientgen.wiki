@@ -137,12 +137,10 @@ export enum CatHuntingSkill {
 
 ## HTTP Headers
 
-Swagger/Open API specifications define the manipulations of HTTP headers. NSwag and many other tools support such definitions, and headers may appear in the parameters of generated client function prototypes. However OpenApiClientGen does not support respective definitions, by design. HTTP headers are generally for security, and it may be better to handle HTTP headers through HTTP interception, and most programming frameworks/libraries support HTTP interception.
+Swagger/Open API specifications define the manipulations of HTTP headers. NSwag and many other tools support such definitions, and headers may appear in the parameters of generated client function prototypes. However OpenApiClientGen does not support respective definitions, by design. HTTP headers are generally for security and load balance, and it may be better to handle HTTP headers through HTTP interception, and most programming frameworks/libraries support HTTP interception.
 
 ## Misc.
 
 For generating custom complex data types in TypeScript, NSwag offers an option of generating classes, while OpenApiClientGen generate only interfaces.
 
-NSwag yields verbose generatedCodeAttribute. The GeneratedCodeAttribute class can be used by code analysis tools to identify computer-generated code, and to provide an analysis based on the tool and the version of the tool that generated the code.
-
-It is a good practice to put generated codes into a dedicated assembly with generated codes only. Thus an application programmer may simply exclude the assembly from code analysis tools. Therefore, GeneratedCodeAttribute is not necessary in the generated codes.
+NSwag yields verbose GeneratedCodeAttribute. The GeneratedCodeAttribute class can be used by code analysis tools to identify computer-generated code, and to provide an analysis based on the tool and the version of the tool that generated the code. However it is a good practice to put generated codes into a dedicated assembly with generated codes only. Thus an application programmer may simply exclude the assembly from code analysis tools. Therefore, GeneratedCodeAttribute is not necessary in the generated codes.
