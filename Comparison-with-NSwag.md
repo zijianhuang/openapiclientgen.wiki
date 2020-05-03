@@ -145,4 +145,4 @@ For generating custom complex data types in TypeScript, NSwag offers an option o
 
 NSwag yields verbose GeneratedCodeAttribute. The GeneratedCodeAttribute class can be used by code analysis tools to identify computer-generated code, and to provide an analysis based on the tool and the version of the tool that generated the code. However it is a good practice to put generated codes into a dedicated assembly with generated codes only. Thus an application programmer may simply exclude the assembly from code analysis tools. Therefore, GeneratedCodeAttribute is not necessary in the generated codes.
 
-## [[Detailed Comparison]]
+## [[Detailed Comparison]] with Examples
