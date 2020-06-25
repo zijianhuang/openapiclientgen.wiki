@@ -9,11 +9,6 @@ All test cases for generated C# codes.
 * ToCsFunctions
 ## Level 3: C# codes talk to the Web service.
 
-**Test Cases:**
-* DemoClientApi
-* 
-* Medicare Online Broker
-
 ### Pet Store
 Test case: DemoClientApi
 
