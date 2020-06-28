@@ -7,13 +7,16 @@ All test cases for generated C# codes.
 **Test Cases:**
 * ToCsTypes
 * ToCsFunctions
-## Level 3: C# codes talk to the Web service.
+## Level 3: C# codes talk to the Web API service.
+
+While OpenApiClientGen has been tested with hundreds of Open API Definition files from various API service providers through compiling the generated client APIs, however, you cannot assume the client API for a respective Web API service are correct without building integration test suites which talk to the Web API service.
 
 ### Pet Store
 Test case: DemoClientApi
 
 ### eBay
 Test case: eBay Broker
+
 ### Medicare Online
 Test case: Medicare Online Broker
 
