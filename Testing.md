@@ -1,25 +1,34 @@
 # Levels of QA
-During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen
+During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen.
 
-## Level 1: Generate C# codes which should pass .NET Core compilation and Angular 2+ build.
+## Level 1: Generate codes should pass .NET Core compilation and Angular 2+ build.
 
 All generated C# codes pass .NET Core compilation. 
 
 And all cases generated Angular 2+ codes in test suite "NG2Tests" are examined through `ng build`.
 
-## Level 2: Codes are compared with previous ones which had been manually checked.
+## Level 2: Generated codes are compared with previous ones which had been manually checked.
 
 **Cases in Test Suite "SwagTests"**
 
 
-## Level 3: C# codes talk to the Web API service.
+## Level 3: Generated codes talk to the Web API service.
 
 While OpenApiClientGen has been tested with hundreds of Open API Definition files from various API service providers through compiling the generated client APIs, however, you cannot assume the client API for a respective Web API service are correct without building integration test suites which talk to the Web API service.
 
-### Pet Store
-Test case: DemoClientApi
+### Pet Store with `PetWebApi`
 
 You need to make sure the PetWebApi is running through executing `StartPetsApi.ps1`.
+
+C# Client API: "DemoClientApi"
+C# Client Test Suite: "SwagApiTests/PetsApiIntegration"
+
+TypeScript integration test suites:
+* ng2
+* aurelia
+* axios
+* fetchapi
+* jq
 
 ### eBay
 Test case: eBay Broker
