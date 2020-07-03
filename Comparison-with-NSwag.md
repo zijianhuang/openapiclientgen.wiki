@@ -188,11 +188,6 @@ NSwag will typically yield the following:
 
 OpenApiClientGen just throws HttpRequestException or WebApiRequestException, and it is up to the client codes to do respective type casts.
 
-### HTTP PATCH Method
-
-
-
-
 ## Misc.
 
 For generating custom complex data types in TypeScript, NSwag offers an option of generating classes, while OpenApiClientGen generate only interfaces.
