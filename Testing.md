@@ -1,5 +1,5 @@
 # Levels of QA
-During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen. As of OpenApiClientGen v1.5, over 900 Open API definition files of v2 and v3 had been used for testing. 
+During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen. As of OpenApiClientGen v1.5, over 1000 Open API definition files of v2 and v3 had been used for testing. 
 
 ## Level 1: Generate codes should pass .NET Core compilation and Angular 2+ build.
 
