@@ -190,7 +190,7 @@ OpenApiClientGen just throws HttpRequestException or WebApiRequestException, and
 
 ## Misc.
 
-For generating custom complex data types in TypeScript, NSwag offers an option of generating classes, while OpenApiClientGen generates only interfaces.
+For generating custom complex data types in TypeScript, NSwag offers an option of generating classes, while OpenApiClientGen generates only interfaces. This is because, mapping data from a service to clients, all you need is a contract, and interface is all you need for defining the contract.
 
 NSwag yields verbose GeneratedCodeAttribute. The GeneratedCodeAttribute class can be used by code analysis tools to identify computer-generated code, and to provide an analysis based on the tool and the version of the tool that generated the code. However it is a good practice to put generated codes into a dedicated assembly with generated codes only. Thus an application programmer may simply exclude the assembly from code analysis tools. Therefore, GeneratedCodeAttribute may be unnecessary in the generated codes.
 
