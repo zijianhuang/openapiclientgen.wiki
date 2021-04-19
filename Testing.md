@@ -7,11 +7,11 @@ All cases of generated C# codes pass .NET Core compilation.
 
 And all cases of NG2+ codes in test suite "NG2Tests" may be examined through `ng build`.
 
-###Hints:###
+### Hints:
 
-Each `ng guild` upon generated codes may take around 15 seconds to 20 seconds on an Intel i7 NUC box. In NG2Tests, `CodeGenNG2BuildTests` always run `ng build`, while others are subject to hardcoded setting `BuildToValidate`.
+Each `ng guild` upon generated codes of a definition file may take around 15 seconds to 20 seconds on an Intel i7 NUC box. In NG2Tests, whether to run `ng build`, while others are subject to hardcoded setting `BuildToValidate`, which should be set to true only when generated codes have been significantly altered and you want to make sure generated codes could all be compiled.
 
-Many definition files for testing are stored outside this `openapiclientgen` repository, and hardcoded in paths like `C:\VSProjects\Study\openapi-directory\APIs\amazonaws.com\acm-pca\2017-08-22`. Therefore, make sure you download a zipped snapshot of [openapi-directory](https://github.com/APIs-guru/openapi-directory) to such folder structure. Please do not use the latest openapi-directory through cloning, since there's no guarantee that some definition files used not to be altered in openapi-directory, and it is infeasible and no good to sync the test cases of openapiclientgen with openapi-directory.
+Many definition files for testing are stored outside this `openapiclientgen` repository, and hardcoded in paths like `C:\VSProjects\Study\openapi-directory\APIs\amazonaws.com\acm-pca\2017-08-22`. Therefore, make sure you download a [zipped snapshot](https://github.com/zijianhuang/openapiclientgen/releases/download/v1.8/openapi-directory.zip) of [openapi-directory](https://github.com/APIs-guru/openapi-directory) dated 2020-06-10 to such folder structure. Please do not use the latest openapi-directory.
 
 ## Level 2: Generated codes are compared with previous ones which had been manually checked.
 
