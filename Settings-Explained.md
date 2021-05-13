@@ -18,6 +18,49 @@ The 2nd one generates cleaner codes, as the publisher should have provided just 
 
 ```cs
 /// <summary>
+/// How to create container class to group API functions.
+/// </summary>
+public ContainerNameStrategy ContainerNameStrategy { get; set; }
+
+public enum ContainerNameStrategy
+{
+	/// <summary>
+	/// All client functions will be constructed in a god class named after ContainerClassName
+	/// </summary>
+	None,
+
+	/// <summary>
+	/// Use tags
+	/// </summary>
+	Tags,
+
+	/// <summary>
+	/// Use path as resource for grouping, as a container class name.
+	/// </summary>
+	Path,
+}
+```
+Open API definition does not care about namespace and class which are key features of many programming languages. You may try to use `Tags` or `Path` to group functions into classes, and use `None` to get a god class as last resort.
+
+```cs
+/// <summary>
+/// Container class name when ContainerNameStrategy is None. The default is Misc.
+/// </summary>
+public string ContainerClassName { get; set; } = "Misc";
+```
+Having a god class is not too bad for small amount of API functions.
+
+```cs
+/// <summary>
+/// Suffix of container class name if ContainerNameStrategy is not None. The default is "Client".
+/// </summary>
+public string ContainerNameSuffix { get; set; } = "Client";
+```
+
+"Proxy" could be a good choice too. This improves the readability of generated client API codes in a service broker.
+
+```cs
+/// <summary>
 /// How to compose action name
 /// </summary>
 public ActionNameStrategy ActionNameStrategy { get; set; }
