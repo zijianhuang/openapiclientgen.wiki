@@ -283,7 +283,7 @@ The generated codes may look like:
 
 ```
 
-When used in service codes, .NET runtime will validate the constraints in the data bindings of Web APIs, and throw exceptions when payloads do not conform to the constraints. And the error messages generally contain fairly detailed information. This is handy in service broker, so less invalid client calls will reach the backend that the YAML represents.
+When used in service codes, .NET runtime will validate the constraints in the data bindings of Web APIs, and throw exceptions when payloads do not conform to the constraints. And the error messages generally contain fairly detailed information, by default are contained in the HTTP response managed by .NET runtime. This is handy in service broker, so less invalid client calls will reach the backend that the YAML represents, since the attributes and .NET runtime in the broker form a defense line for the backend.
 
 ### DataAnnotationsToComments
 ```c#
