@@ -1,3 +1,5 @@
+[[Settings Explained]]
+
 [[Testing]]
 
 [[Comparison with NSwag]]
