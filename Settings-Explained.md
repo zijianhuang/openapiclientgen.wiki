@@ -362,7 +362,7 @@ And the difference is, with DataContractAttribute, the original property name in
 public bool DisableSystemNullableByDefault { get; set; }
 ```
 
-You should use this setting with great caution.
+You should use this setting with great caution, carefully examining the behaviors of the backend. In contrast, WebApiClientGen generates client C# codes following the nullish of respective value properties in the service codes, while value type properties of generated client TypeScript codes are always nullable unless required.
 
 ### UseNullableQuestionMark
 ```c#
