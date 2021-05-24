@@ -364,6 +364,8 @@ public bool DisableSystemNullableByDefault { get; set; }
 
 You should use this setting with great caution, carefully examining the behaviors of the backend. In contrast, WebApiClientGen generates client C# codes following the nullish of respective value properties in the service codes, while value type properties of generated client TypeScript codes are always nullable unless required.
 
+With WebApiClientGen, generally, if a data model class is used in CRUD operations, it is better that all properties are nullable on the client sides through decorating the server side properties with `[DataMember(IsRequired = true)]` or `[RequiredAttribute()]`. OpenApiClientGen follows such convention.
+
 ### UseNullableQuestionMark
 ```c#
 /// <summary>
