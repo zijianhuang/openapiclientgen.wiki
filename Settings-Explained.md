@@ -337,6 +337,15 @@ public bool UseSystemTextJson { get; set; }
 
 Use this if you are confident that System.Text.Json can handle all scenarios of data serializations, and you don't want your eco system to have Newtonsoft.Json.
 
+### DateToDateOnly
+```c#
+	/// <summary>
+	/// For date type, generate DateOnly property. Default true. If false, generate DateTimeOffset decorated by System.ComponentModel.DataAnnotations.DataTypeAttribute(System.ComponentModel.DataAnnotationsDataType.Date)
+	/// </summary>
+	public bool DateToDateOnly { get; set; } = true;
+```
+If you want the generate C# client API codes to be used by .NET Framework clients only, you may set this setting to false. If you want the generated codes to be used by both .NET Framework clients and .NET clients, you may keep DateToDateOnly to true. And make a copy of the generated codes and replace all "DateOnly" identifiers with "DateTimeOffset".
+
 ### DecorateDataModelWithPropertyName
 ```c#
 /// <summary>
