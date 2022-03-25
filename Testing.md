@@ -17,7 +17,11 @@ The test cases are using relative paths to Open API definitions in `openapi-dire
 ```cs
 helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\amazonaws.com\amplify\2017-07-25");
 ```
-So `openapi-directory` is better to be the sibling folder of test projects folder. A recommended way is to create a symbolic link to local directory `C:\VSProjects\Study\openapi-directory\` through Windows command `mklink /J DirectoryOfOpenApi-Directory SiblingFolderOfTestProjects`.
+So `openapi-directory` is better to be the sibling folder of test projects folder. A recommended way is to create a symbolic link to local directory `C:\VSProjects\Study\openapi-directory\` through Windows command `mklink /J SiblingFolderOfTestProjects DirectoryOfOpenApi-Directory`. For examples:
+
+```
+C:\VSProjects\OpenSource\openapiclientgen\Tests>mklink /J openapi-directory  C:\VSProjects\Study\openapi-directory\
+```
 
 ## Level 2: Generated codes are compared with previous ones which had been manually checked.
 
