@@ -326,6 +326,55 @@ Generated codes look like:
 			var responseMessage = await client.SendAsync(httpRequestMessage);
 ```
 
+### CancellationTokenEnabled 
+```c#
+/// <summary>
+/// Allow cancellation in Send
+/// </summary>
+public bool CancellationTokenEnabled { get; set; }
+```
+Generated codes look like:
+```c#
+public async Task AddPetAsync(Pet requestBody, System.Threading.CancellationToken cancellationToken)
+{
+	var requestUri = "pet";
+	using (var httpRequestMessage = new HttpRequestMessage(HttpMethod.Post, requestUri))
+	{
+	using (var requestWriter = new System.IO.StringWriter())
+	{
+	var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+	requestSerializer.Serialize(requestWriter, requestBody);
+	var content = new StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+	httpRequestMessage.Content = content;
+	var responseMessage = await client.SendAsync(httpRequestMessage, cancellationToken);
+	try
+	{
+		responseMessage.EnsureSuccessStatusCodeEx();
+	}
+	finally
+	{
+		responseMessage.Dispose();
+	}
+	}
+	}
+}
+```
+
+### UsePascalCase
+/// <summary>
+/// Use pascal case for properties and model class names
+/// </summary>
+public bool UsePascalCase { get; set; }
+
+Generally the codegen respect the original names of models and properties.
+
+### PrefixWithTypeName 
+/// <summary>
+/// Prefix class names with enclosing Type name. Default True.
+/// </summary>
+public bool PrefixWithTypeName { get; set; } = true;
+
+By default, if a type (e.g. `SubT` is defined in another type (e.g. `MyT`), the class name for the type will be `MyTSubT`, while the class name of the enclosing type name is `MyT`. If you are sure that the Swagger/OpenApi definition file does not define multiple instances of `SubT` but with different detailed definitions, you may set this to false in order to have shorter class names.
 
 ### UseSystemTextJson
 ```c#
