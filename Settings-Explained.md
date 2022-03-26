@@ -361,19 +361,21 @@ public async Task AddPetAsync(Pet requestBody, System.Threading.CancellationToke
 ```
 
 ### UsePascalCase
+```c#
 /// <summary>
 /// Use pascal case for properties and model class names
 /// </summary>
 public bool UsePascalCase { get; set; }
-
-Generally the codegen respect the original names of models and properties.
+```
+Generally the codegen respects the original names of models and properties. When this is true, [such Pascal Casing](https://github.com/zijianhuang/openapiclientgen/blob/master/Fonlow.OpenApiClientGen.ClientTypes/StringExtensions.cs) is applied.
 
 ### PrefixWithTypeName 
+```c#
 /// <summary>
 /// Prefix class names with enclosing Type name. Default True.
 /// </summary>
 public bool PrefixWithTypeName { get; set; } = true;
-
+```
 By default, if a type (e.g. `SubT` is defined in another type (e.g. `MyT`), the class name for the type will be `MyTSubT`, while the class name of the enclosing type name is `MyT`. If you are sure that the Swagger/OpenApi definition file does not define multiple instances of `SubT` but with different detailed definitions, you may set this to false in order to have shorter class names.
 
 ### UseSystemTextJson
