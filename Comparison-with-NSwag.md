@@ -63,25 +63,35 @@ public enum PetStatus
         
     sold = 2,
 }
-
-public enum CatHuntingSkill
-{
-        
-    clueless = 0,
-        
-    lazy = 1,
-        
-    adventurous = 2,
-        
-    aggressive = 3,
-}
 ```
+
+With setting EnumToString, the generated codes:
+```C#
+[System.Runtime.Serialization.DataContract(Namespace="http://pet.domain/2020/03")]
+[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+public enum PetStatus
+{
+    
+    [System.Runtime.Serialization.EnumMemberAttribute(Value="available")]
+    available = 0,
+    
+    [System.Runtime.Serialization.EnumMemberAttribute(Value="pending")]
+    pending = 1,
+    
+    [System.Runtime.Serialization.EnumMemberAttribute(Value="sold")]
+    sold = 2,
+}
+``` 
+
 
 TypeScript
 ```js
 export enum PetStatus { available = 0, pending = 1, sold = 2 }
+```
 
-export enum CatHuntingSkill { clueless = 0, lazy = 1, adventurous = 2, aggressive = 3 }
+With setting EnumToString, the generated codes:
+```js
+ export enum PetStatus { available = 'available', pending = 'pending', sold = 'sold' }
 ```
 
 **NSwag**
