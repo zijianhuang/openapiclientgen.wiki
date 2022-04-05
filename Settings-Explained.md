@@ -397,6 +397,16 @@ Use this if you are confident that System.Text.Json can handle all scenarios of 
 ```
 If you want the generate C# client API codes to be used by .NET Framework clients only, you may set this setting to false. If you want the generated codes to be used by both .NET Framework clients and .NET clients, you may keep DateToDateOnly to true. And make a copy of the generated codes and replace all "DateOnly" identifiers with "DateTimeOffset".
 
+### UseGuid
+```c#
+/// <summary>
+/// Use Guid for format:uuid specifier, defaults to string.
+/// </summary>
+public bool UseGuid { get; set; }
+```
+
+Set to true only if the service is using GUID for UUID.
+
 ### DecorateDataModelWithPropertyName
 ```c#
 /// <summary>
