@@ -1,5 +1,7 @@
 [[Settings Explained]]
 
+[[Angular Reactive Forms]]
+
 [[Testing]]
 
 [[Comparison with NSwag]]
