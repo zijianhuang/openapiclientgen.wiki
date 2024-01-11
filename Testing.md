@@ -1,5 +1,11 @@
 # Levels of QA
-During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen. As of OpenApiClientGen v1.5, over 1000 Open API definition files of v2 and v3 had been used for testing. 
+During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen, more exactly the quality of the codes generated. As of OpenApiClientGen v1.5, over 1000 Open API definition files of v2 and v3 had been used for testing.
+
+Because of the nature of the product, all tests are integration tests:
+1. Generate, compare with correct codes, and build.
+2. Generate, build and talk to a real backend.
+
+Each test suites has an ReadMe.md file to further explain.
 
 ## Level 1: Generate codes should pass .NET Core compilation and Angular 2+ build.
 
@@ -7,9 +13,19 @@ Many definition files for testing are stored outside this `openapiclientgen` rep
 
 All cases of generated C# codes pass .NET Core compilation. 
 
-And all cases of NG2+ codes in test suite "NG2Tests" may be examined through `ng build`.
+Some test suites have `appsettings.json' to adjust behaviour temporarily during development. The option could be altered through changing appsettings.json. And after all tests are OK, reverse appsettings.json to the orginal settings:
 
-Each `ng guild` upon generated codes of a definition file may take around 15 seconds to 20 seconds on an Intel i7 NUC box. In NG2Tests, whether to run `ng build`, while others are subject to hardcoded setting `BuildToValidate`, which should be set to true only when generated codes have been significantly altered and you want to make sure generated codes could all be compiled.
+```json
+	"Build": false,
+	"UpdateGenerated":  false
+``` 
+
+Property "Build" will trigger the test suite to call C# compiler or Angular compiler.
+
+Each `ng build` upon generated codes of a definition file may take around 15 seconds to 20 seconds on an Intel i7 NUC box, or around 5.5 seconds on "13th Gen Intel Core i7-13700KF 3.40 GHz". The total time estimated should be multiplication by the total number of cases.
+
+**Remarks**
+Test suites "NG2Tests" may take over 40 minutes or more to finish since it will build over 400 pieces of generated codes. You don't want to run it until other tests suites have become all green, after making sigificant changes to the functionality of the code gen.
 
 **Hints**
 
