@@ -7,6 +7,10 @@ Because of the nature of the product, all tests are integration tests:
 
 Each test suites has an ReadMe.md file to further explain.
 
+After checking out the codes, you should run all test suites to ensure the local working copy is working.
+
+![](https://github.com/zijianhuang/openapiclientgen/blob/master/Docs/Images/TestSuitesInitial.png)
+
 ## Level 1: Generate codes should pass .NET Core compilation and Angular 2+ build.
 
 Many definition files for testing are stored outside this `openapiclientgen` repository, and may be stored in working directory like `C:\VSProjects\Study\openapi-directory\` (466MB) . Therefore, make sure you download a [zipped snapshot](https://github.com/zijianhuang/openapiclientgen/releases/download/v1.8/openapi-directory.zip) of [openapi-directory](https://github.com/APIs-guru/openapi-directory) dated 2020-06-10 to such folder structure. Please do not use the latest openapi-directory.
@@ -25,7 +29,9 @@ Property "Build" will trigger the test suite to call C# compiler or Angular comp
 Each `ng build` upon generated codes of a definition file may take around 15 seconds to 20 seconds on an Intel i7 NUC box, or around 5.5 seconds on "13th Gen Intel Core i7-13700KF 3.40 GHz". The total time estimated should be multiplication by the total number of cases.
 
 **Remarks**
-Test suites "NG2Tests" may take over 40 minutes or more to finish since it will build over 400 pieces of generated codes. You don't want to run it until other tests suites have become all green, after making sigificant changes to the functionality of the code gen.
+Test suites "NG2Tests" may take over 1 hour or more to finish since it will build over 400 pieces of generated codes. You don't want to run it until other tests suites have become all green, after making significant changes to the functionality of the code gen.
+
+![](https://github.com/zijianhuang/openapiclientgen/blob/master/Docs/Images/TestSuites.png)
 
 **Hints**
 
