@@ -5,17 +5,15 @@
 ### Validations
 | Constraints | NG Validators |
 | --- | --- |
-| Required | required |
+| required | required |
 | minLength | minLength |
 | maxLength | maxLength |
 | minimum | min |
 | maximum | max|
-| RegularExpression | pattern |
+| pattern | pattern |
 
 
 ### Examples of Generated Codes
 
 * [Primary Examples](https://github.com/zijianhuang/openapiclientgen/tree/master/Tests/SwagTsTests/NG2FormGroupResults)
 * [More Examples](https://github.com/zijianhuang/openapiclientgen/tree/master/Tests/NG2Tests/Results) (More than 1000).
-* Navigating xxxResults folders of the integration test suites you will find more.
-
