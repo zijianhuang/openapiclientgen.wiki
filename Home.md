@@ -2,6 +2,8 @@
 
 [[Angular Reactive Forms]]
 
+[[Validations in C# Codes]]
+
 [[Testing]]
 
 [[Comparison with NSwag]]
