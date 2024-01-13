@@ -29,6 +29,7 @@ Property "Build" will trigger the test suite to call C# compiler or Angular comp
 Each `ng build` upon generated codes of a definition file may take around 15 seconds to 20 seconds on an Intel i7 NUC box, or around 5.5 seconds on "13th Gen Intel Core i7-13700KF 3.40 GHz". The total time estimated should be multiplication by the total number of cases.
 
 **Remarks**
+
 Test suites "NG2Tests" may take over 1 hour or more to finish since it will build over 400 pieces of generated codes. You don't want to run it until other tests suites have become all green, after making significant changes to the functionality of the code gen.
 
 ![](https://github.com/zijianhuang/openapiclientgen/blob/master/Docs/Images/TestSuites.png)
