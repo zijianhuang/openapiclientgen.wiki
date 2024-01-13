@@ -15,5 +15,7 @@
 
 ### Examples of Generated Codes
 
-* [Examples](https://github.com/zijianhuang/openapiclientgen/tree/master/Tests/SwagTsTests/NG2FormGroupResults)
+* [Primary Examples](https://github.com/zijianhuang/openapiclientgen/tree/master/Tests/SwagTsTests/NG2FormGroupResults)
+* [More Examples](https://github.com/zijianhuang/openapiclientgen/tree/master/Tests/NG2Tests/Results) (More than 1000).
+* Navigating xxxResults folders of the integration test suites you will find more.
 
