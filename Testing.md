@@ -30,7 +30,7 @@ Each `ng build` upon generated codes of a definition file may take around 15 sec
 
 **Remarks**
 
-Test suites "NG2Tests" may take over 1 hour or more to finish since it will build over 400 pieces of generated codes. You don't want to run it until other tests suites have become all green, after making significant changes to the functionality of the code gen.
+Test suites "NG2Tests" may take over 1 hour or more to finish since it will build over 1000 pieces of generated codes when option "Build" is true. You don't want to run it until other tests suites have become all green, after making significant changes to the functionality of the code gen.
 
 ![](https://github.com/zijianhuang/openapiclientgen/blob/master/Docs/Images/TestSuites.png)
 
