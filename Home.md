@@ -6,6 +6,8 @@
 
 [[Testing]]
 
+[[Intentional Limitations]]
+
 [[Comparison with NSwag]]
 
 [[Comparison with editor.swagger.io]] 
