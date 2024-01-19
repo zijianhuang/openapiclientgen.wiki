@@ -8,6 +8,12 @@ OpenApiClientGen follows the tradition or intention of WebApiClientGen: focus on
 
 ## Non application/json content
 
+If the OpenAPI definitions contains API functions with mostly non application/json content in RequestBodies or responses or parameters, OpenApiClientGen is not for you. However, if only a handful of functions deal with non application/json content and most are with strongly typed JSON data, you may manually remove respective functions from the generated codes, and write your app codes to deal with non application/json content.
+
+Remarks:
+
+You may upvote: [#54](https://github.com/zijianhuang/openapiclientgen/issues/54)
+
 ## Dynamic Object
 
 ```yaml
