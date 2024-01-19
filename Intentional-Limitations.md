@@ -10,9 +10,10 @@ OpenApiClientGen follows the tradition or intention of WebApiClientGen: focus on
 
 If the OpenAPI definitions contains API functions with mostly non application/json content in RequestBodies or responses or parameters, OpenApiClientGen is not for you. However, if only a handful of functions deal with non application/json content and most are with strongly typed JSON data, you may manually remove respective functions from the generated codes, and write your app codes to deal with non application/json content.
 
-Remarks:
+**Remarks:**
 
-You may upvote: [#54](https://github.com/zijianhuang/openapiclientgen/issues/54)
+* You may upvote: [#54](https://github.com/zijianhuang/openapiclientgen/issues/54)
+* Some API definitions support only text/xml response, and this is not supported, though the code gen won't report error, however, the generated codes won't be usable when talking to the backend.
 
 ## Dynamic Object
 
