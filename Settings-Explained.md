@@ -401,7 +401,7 @@ If you want the generate C# client API codes to be used by .NET Framework client
 When DateToDateOnly is false and the OpenAPI definition defined a date, the C# codes generated will be:
 ```c#
 [System.ComponentModel.DataAnnotations.DataTypeAttribute(System.ComponentModel.DataAnnotations.DataType.Date)]
-		public System.Nullable<System.DateTimeOffset> BirthDate { get; set; }
+public System.Nullable<System.DateTimeOffset> BirthDate { get; set; }
 ```
 
 ### UseGuid
