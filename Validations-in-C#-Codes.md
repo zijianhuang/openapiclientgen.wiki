@@ -11,7 +11,7 @@ Validations in C# for POCO classes are generally done through [declarative attri
 | minimum | Range |
 | maximum | Range |
 | pattern | RegularExpression |
-| date | [DateType(DataAnnotationsDataType.Date)](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.datatype) |
+| date | [DateType(DataAnnotations.DataType.Date)](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.dataannotations.datatype) if [DateToDateOnly](https://github.com/zijianhuang/openapiclientgen/wiki/Settings-Explained#datetodateonly) is false |
 
 
 ### Examples of Generated Codes
