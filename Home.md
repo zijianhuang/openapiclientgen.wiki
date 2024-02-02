@@ -1,6 +1,6 @@
 [[Settings Explained]]
 
-[[Angular Reactive Forms]]
+[[Angular Reactive Forms]] with Validators
 
 [[Validations in C# Codes]]
 
