@@ -532,3 +532,18 @@ public string ClientLibraryFileName { get; set; } = "OpenApiClientAuto.cs";
 ```
 
 Recommended naming pattern is "BackendNameClientAuto.cs".
+
+### SortTypesMembersAndMethods 
+```c#
+/// <summary>
+/// When generating codes, sort types, member properties and methods by alphabetic order.
+/// </summary>
+public bool SortTypesMembersAndMethods { get; set; }
+```
+
+By default, The order of types, properties and functions are following the initial orders declared in the yaml, as well as the order of recursive searching of casual types. However, sometimes you may want these are sorted by alphabetic order because of any of the reasons:
+
+1. You just prefer things are sorted always.
+1. You find such consistently sorted entities are easier when doing diff upon previous version.
+1. The author of the yaml file has always changing the visual layout and order of entities significantly but without significant changes in logics.
+1. ...
