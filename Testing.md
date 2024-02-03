@@ -1,9 +1,12 @@
+The quality of your client application depends on the quality of the Web API and the quality of the generated codes. To ensure the basic quality of the generated codes, the integration test suites of OpenApiClientGen v3 cover over 1,700 OpenAPI v3 definitions and over 615 Swagger v2 definitions: generate codes, compile with C# compiler and TypeScript/Angular compiler.
+
 # Levels of QA
 During the development, wide variety of tests had been carried out continuously to assure the quality of the code gen, more exactly the quality of the codes generated. As of OpenApiClientGen v1.5, over 1000 Open API definition files of v2 and v3 had been used for testing.
 
 Because of the nature of the product, all tests are integration tests:
-1. Generate, compare with correct codes, and build.
-2. Generate, build and talk to a real backend.
+1. Generate and compare with correct codes.
+1. Generate and build.
+1. Generate, build and talk to a real backend.
 
 Each test suites has an ReadMe.md file to further explain.
 
@@ -13,11 +16,17 @@ After checking out the codes, you should run all test suites to ensure the local
 
 ## Level 1: Generate codes should pass .NET Core compilation and Angular 2+ build.
 
-Many definition files for testing are stored outside this `openapiclientgen` repository, and may be stored in working directory like `C:\VSProjects\Study\openapi-directory\` (466MB) . Therefore, make sure you download a [zipped snapshot](https://github.com/zijianhuang/openapiclientgen/releases/download/v1.8/openapi-directory.zip) of [openapi-directory](https://github.com/APIs-guru/openapi-directory) dated 2020-06-10 to such folder structure. Please do not use the latest openapi-directory.
+### Baseline Tests
 
-All cases of generated C# codes pass .NET Core compilation. 
+* SwagTests covering C#
+* SwagTsTests covering TypeScript, targeting Aurelia, AXIOS, Fetch API, jQuery, Angular and Angular Reactive Forms.
 
-Some test suites have `appsettings.json' to adjust behaviour temporarily during development. The option could be altered through changing appsettings.json. And after all tests are OK, reverse appsettings.json to the orginal settings:
+The test cases are testing less than 200 Swagger / OpenAPI definitions well selected, covering variety of business domains: a handful of simple examples like "petStore.yaml" and mostly real world yaml (JSON) files.
+
+Most test cases especially those with real world yaml (json) files should had passed C# compilation or TypeScript/Angular compilation.
+
+
+Some test suites have `appsettings.json' to adjust behaviour temporarily during development. The option could be altered through changing appsettings.json. And after all tests are OK, reverse appsettings.json to the original settings:
 
 ```json
 	"Build": false,
@@ -34,22 +43,48 @@ Test suites "NG2Tests" may take over 1 hour or more to finish since it will buil
 
 ![](https://github.com/zijianhuang/openapiclientgen/blob/master/Docs/Images/TestSuites.png)
 
+
+### Extended Tests
+
+A small selection of Swagger v2 files (over 615) and most of OpenApi v3.0 (over 1,700) of openapi-directory have beeen used for testing.
+
+These definition files are stored outside this `openapiclientgen` repository, and may be stored in working directory like `C:\VSProjects\Study\openapi-directory\` (466MB) . Therefore, make sure you download:
+
+1. [zipped snapshot](https://github.com/zijianhuang/openapiclientgen/releases/download/v1.8/openapi-directory.zip) of [openapi-directory](https://github.com/APIs-guru/openapi-directory) dated 2020-06-10 to such folder structure. Please do not use the latest openapi-directory. (55MB)
+1. [zipped snapshot of 2024-01-14](https://github.com/zijianhuang/openapiclientgen/releases/download/v3/openapi-directory20240114.zip) (73MB)
+
+So you should create 2 folder under folder "Tests", becoming the sibling folder of those integration test projects:
+* openapi-directory (476MB)
+* openapi-directory20240114 (721MB)
+
+Both folders are ignored in Git as `.gitignore` has them declared.
+
 **Hints**
 
-The test cases are using relative paths to Open API definitions in `openapi-directory`, like:
+The test cases are using relative paths to Open API definitions in `openapi-directory` or `openapi-directory20240114`, like:
 ```cs
 helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\amazonaws.com\amplify\2017-07-25");
-```
-So `openapi-directory` is better to be the sibling folder of test projects folder. A recommended way is to create a symbolic link to local directory `C:\VSProjects\Study\openapi-directory\` through Windows command `mklink /J SiblingFolderOfTestProjects DirectoryOfOpenApi-Directory`. For examples:
-
-Under "C:\VSProjects\OpenSource\openapiclientgen\Tests>", run:
-```
-mklink /J openapi-directory  C:\VSProjects\Study\openapi-directory\
 ```
 
 ## Level 2: Generated codes are compared with previous ones which had been manually checked.
 
-**Cases in Test Suite "SwagTests"**
+The development may involve the following targets:
+1. Refactoring of the OpenApiClientChange.
+1. Minor format change in the codes generated.
+1. Sigificant changes in the codes generated.
+
+Since the refactoring should not alter the functional behavior of OpenApiClientGen, thus all tests should pass with "Build: false, UpdateGenerated: false".
+
+For minor format change, you may do these steps:
+1. Run baseline tests with "Build: true, UpdateGenerated: false". Make sure all green.
+1. Copy the output folders in "bin\Debug\netx.0" to what under the test project folder to overwrite those persisted previous ones.
+1. Compare them using git diff to verify the minor changes are within expectation.
+1. If all OK, run the extended tests with "Build: false, UpdateGenerated: true".
+1. Update the result folders of extended tests basied on the outputs in "bin\Debug\netx.0".
+
+For sigificant changes:
+1. run all tests with "Build: true, UpdateGenerated: true".
+1. If all compilations are OK, inspect the delta.
 
 
 ## Level 3: Generated codes talk to the Web API service.
