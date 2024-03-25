@@ -61,10 +61,12 @@ Both folders are ignored in Git as `.gitignore` has them declared.
 
 **Hints**
 
-The test cases are using relative paths to Open API definitions in `openapi-directory` or `openapi-directory20240114`, like:
+The test cases are using relative paths to Open API definitions in `openapi-directory` (mostly Swagger v2) and `openapi-directory20240114`(all OpenAPI v3), like:
 ```cs
 helper.GenerateFromOpenApiAndBuild(@"..\..\..\..\openapi-directory\APIs\amazonaws.com\amplify\2017-07-25");
 ```
+
+Also, for compiling Angular codes, make sure you run "npm i" under "Tests/NG2TestBed".
 
 ## Level 2: Generated codes are compared with previous ones which had been manually checked.
 
