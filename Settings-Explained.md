@@ -547,3 +547,59 @@ By default, The order of types, properties and functions are following the initi
 1. You find such consistently sorted entities make diff upon previous version easier.
 1. The author of the OpenAPI definition file has always been changing the visual layout and order of entities significantly however without significant changes in logics.
 1. ...
+
+## TypeScript Plugins
+
+Plugins are for plugin assemblies that generate TypeScript codes for JavaScript libraries and frameworks.
+
+### AssemblyName
+
+A plugin generally provide 2 derived classes from what in Fonlow.WebApiClientGenCore.Abstract, for example:
+
+```c#
+/// <summary>
+/// Assembly file name without extension dll and dir. The assembly file should be in the same directory of the main program.
+/// </summary>
+public string AssemblyName { get; set; }
+```
+
+AssemblyName should be the filename of the assembly file without extension.
+
+### AsModule
+
+```c#
+/// <summary>
+/// True to have "export namespace"; false to have "namespace". jQuery wants "namespace" while Angular 2+ wants "export namespace".
+/// </summary>
+public bool AsModule { get; set; }
+```
+
+### NgDateOnlyFormControlEnabled
+
+For Angular Reactive Forms dealing with DateOnly fields. 
+
+When true, the FormControl generated is like:
+
+
+```js
+	export function CreateHeroFormGroup() {
+		return new FormGroup<HeroFormProperties>({
+			death: CreateDateOnlyFormControl(),
+			dob: CreateDateOnlyFormControl(),
+			emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email]),
+			...
+			...
+function CreateDateOnlyFormControl(){
+	const fc = new FormControl<any | null | undefined>(undefined);
+	fc.valueChanges.subscribe(v=>{
+		if (v && v instanceof Date){
+			fc.setValue(v.toLocaleDateString("sv").substring(0, 10));
+		}
+	});
+
+	return fc;
+}
+
+Hints:
+* JavaScript Date object is always internally UTC DateTime, while HTML date picker and Angular Material DatePicker handle well both JS Date object and string. However, for DateOnly info, this FormControl generated enforce string "yyyy-MM-dd".
+```
